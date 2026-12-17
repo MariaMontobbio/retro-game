@@ -135,9 +135,8 @@ scene.setBackgroundImage(img`
     `)
 texto_parpadea("Press Start", 76, 100)
 while (in_start_screen) {
-    let mySprite: Sprite = null
-    mySprite.setFlag(SpriteFlag.Invisible, false)
-    pause(100)
-    mySprite.setFlag(SpriteFlag.Invisible, true)
-    pause(100)
+    textSprite.setFlag(SpriteFlag.Invisible, false)
+    pause(1000)
+    textSprite.setFlag(SpriteFlag.Invisible, true)
+    pause(1000)
 }
