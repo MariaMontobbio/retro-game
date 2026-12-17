@@ -8,8 +8,23 @@ function fade_to_white (Time: number) {
     color.pauseUntilFadeDone()
     color.startFade(color.White, color.originalPalette, Time)
 }
+function jugar () {
+    fade_to_black(2000)
+}
+controller.A.onEvent(ControllerButtonEvent.Pressed, function () {
+    if (in_start_screen) {
+        in_start_screen = false
+        jugar()
+    }
+})
+function fade_to_black (time2: number) {
+    color.startFade(color.originalPalette, color.Black, time2)
+    color.pauseUntilFadeDone()
+    color.startFade(color.Black, color.originalPalette, time2)
+}
 let textSprite: TextSprite = null
-let in_start_screen = true
+let in_start_screen = false
+in_start_screen = true
 fade_to_white(2000)
 scene.setBackgroundImage(img`
     8888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888b888886888888588888888888888b8888888888888
@@ -133,7 +148,7 @@ scene.setBackgroundImage(img`
     8888888888855555558888888888888888888888888888855855888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888558885588885888888
     8888888888885555588888888888885888888888888888858885888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888588888588855588888
     `)
-texto_parpadea("Press Start", 76, 100)
+texto_parpadea("Press A to start", 76, 100)
 while (in_start_screen) {
     textSprite.setFlag(SpriteFlag.Invisible, false)
     pause(1000)
