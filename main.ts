@@ -1,10 +1,16 @@
+function texto_parpadea (texto: string, x: number, y: number) {
+    textSprite = textsprite.create(texto, 0, 1)
+    textSprite.setPosition(x, y)
+    textSprite.setOutline(1, 6)
+}
 function fade_to_white (Time: number) {
     color.startFade(color.originalPalette, color.White, Time)
     color.pauseUntilFadeDone()
     color.startFade(color.White, color.originalPalette, Time)
 }
+let textSprite: TextSprite = null
 let in_start_screen = true
-fade_to_white(4000)
+fade_to_white(2000)
 scene.setBackgroundImage(img`
     8888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888b888886888888588888888888888b8888888888888
     8888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888b888886888888588888888888888b8888888888888
@@ -127,3 +133,11 @@ scene.setBackgroundImage(img`
     8888888888855555558888888888888888888888888888855855888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888558885588885888888
     8888888888885555588888888888885888888888888888858885888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888588888588855588888
     `)
+texto_parpadea("Press Start", 76, 100)
+while (in_start_screen) {
+    let mySprite: Sprite = null
+    mySprite.setFlag(SpriteFlag.Invisible, false)
+    pause(100)
+    mySprite.setFlag(SpriteFlag.Invisible, true)
+    pause(100)
+}
